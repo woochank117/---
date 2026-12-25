@@ -108,6 +108,12 @@ MSG_4 = (
     "관리자 호출 후 문의 부탁드립니다.🫶"
 )
 
+MSG_VOICE_RETRY = (
+    "음성 인증이 확인되지 않았습니다. 🎙️\n\n"
+    "아래 멘트 예시를 참고해 음성메시지로 다시 녹음해 주세요.\n\n"
+    "(( 안녕하세요 + (닉네임) 입니다. ))"
+)
+
 MSG_TENDENCY_RETRY = (
     "성향 항목이 누락되었거나 올바르지 않습니다. 🙏\n"
     "아래 4가지 중 하나로 정확히 작성해 인증 1 양식을 다시 보내주세요.\n\n"
@@ -432,18 +438,14 @@ def transcribe_korean_speech(wav_path: str) -> str | None:
         return None
 
 
-def verify_voice_greeting(transcript: str | None, profile: dict | None) -> bool:
+def verify_voice_greeting(transcript: str | None, profile: dict | None = None) -> bool:
     """
-    '안녕하세요 (닉네임) 입니다' 멘트 검증
+    음성 메시지 전사 결과에 '안녕' 포함 여부만 확인
     """
     if not transcript:
         return False
     compact = re.sub(r"\s+", "", transcript)
-    if "안녕" not in compact:
-        return False
-    if profile and profile.get("nickname"):
-        return profile["nickname"] in compact
-    return True
+    return "안녕" in compact
 
 
 def download_line_audio(message_id: str) -> bytes:
@@ -510,7 +512,7 @@ def handle_audio_message(event):
             transcript = transcribe_korean_speech(wav_path)
     except Exception:
         logger.exception("[VOICE] audio processing error user_id=%s", user_id)
-        reply_messages(event.reply_token, [MSG_4])
+        reply_messages(event.reply_token, [MSG_VOICE_RETRY])
         return
 
     voice_ok = verify_voice_greeting(transcript, profile)
@@ -537,7 +539,7 @@ def handle_audio_message(event):
             clear_user_profile(profile_key)
         reply_messages(event.reply_token, outputs)
     else:
-        reply_messages(event.reply_token, [MSG_4])
+        reply_messages(event.reply_token, [MSG_VOICE_RETRY])
 
 
 @handler.add(MessageEvent, message=TextMessageContent)
