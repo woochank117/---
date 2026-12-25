@@ -64,7 +64,6 @@ if UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN:
         logger.warning("[STORAGE] Redis init failed, falling back to /tmp JSON: %s", e)
 
 MSG_1 = (
-    "1)\n"
     "👙 {입장 전 인증} 🌊\n\n"
     "*아래 내용을 복붙 후 작성해주세요.\n\n"
     "닉네임(2글자, 초성X) -\n"
