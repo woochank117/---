@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+/tmp/velvet_user_profiles.json
