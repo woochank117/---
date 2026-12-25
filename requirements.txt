@@ -1,0 +1,6 @@
+flask>=3.0.0
+line-bot-sdk>=3.12.0
+python-dotenv>=1.0.0
+upstash-redis>=1.2.0
+SpeechRecognition>=3.10.0
+gunicorn>=22.0.0
